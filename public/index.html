@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Catur Online</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">♞ Catur Online</div>
+  <div class="sound">
+    <button id="muteBtn" title="Suara">🔊</button>
+    <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
+  </div>
+</header>
+
+<main id="lobby" class="card">
+  <h1>Main Catur 1 vs 1</h1>
+  <p class="muted">Tanpa login. Buat room, kirim kodenya ke teman, langsung main.</p>
+  <label>Nama panggilan
+    <input id="name" maxlength="20" placeholder="Pemain" autocomplete="off">
+  </label>
+  <div class="cols">
+    <section>
+      <h2>Buat Room</h2>
+      <label>Waktu
+        <select id="time">
+          <option value="1">1 menit</option><option value="3">3 menit</option>
+          <option value="5">5 menit</option><option value="10" selected>10 menit</option>
+          <option value="15">15 menit</option><option value="30">30 menit</option>
+          <option value="0">Tanpa batas</option>
+        </select>
+      </label>
+      <label>Tambahan / langkah
+        <select id="inc">
+          <option value="0" selected>+0 detik</option><option value="1">+1 detik</option>
+          <option value="2">+2 detik</option><option value="5">+5 detik</option><option value="10">+10 detik</option>
+        </select>
+      </label>
+      <label>Warna Anda
+        <select id="color">
+          <option value="r">Acak</option><option value="w">Putih</option><option value="b">Hitam</option>
+        </select>
+      </label>
+      <button id="createBtn" class="primary">Buat Room</button>
+    </section>
+    <section>
+      <h2>Gabung Room</h2>
+      <label>Kode room
+        <input id="codeIn" maxlength="6" placeholder="K7M2QX" autocomplete="off" class="code">
+      </label>
+      <button id="joinBtn" class="primary">Gabung</button>
+      <p id="lobbyErr" class="err"></p>
+    </section>
+  </div>
+</main>
+
+<main id="game" class="hidden">
+  <div class="layout">
+    <div class="boardwrap">
+      <div class="player" id="topPlayer"><span class="dot"></span><span class="pname"></span><span class="cap"></span><span class="clock">--:--</span></div>
+      <div id="board" class="board"></div>
+      <div class="player" id="botPlayer"><span class="dot"></span><span class="pname"></span><span class="cap"></span><span class="clock">--:--</span></div>
+    </div>
+    <aside class="side">
+      <div class="card roominfo">
+        <div>Room <b id="roomCode" class="code"></b></div>
+        <div class="row">
+          <button id="copyCode">Salin kode</button>
+          <button id="copyLink">Salin link</button>
+        </div>
+        <div id="statusLine" class="status"></div>
+      </div>
+      <div class="card moves"><div id="moveList"></div></div>
+      <div class="card actions">
+        <button id="drawBtn">½ Remis</button>
+        <button id="resignBtn" class="danger">⚑ Menyerah</button>
+        <button id="leaveBtn">Keluar</button>
+      </div>
+      <div id="drawBar" class="card hidden">Lawan menawarkan remis
+        <button id="drawYes" class="primary">Terima</button><button id="drawNo">Tolak</button></div>
+      <div class="card chat">
+        <div id="chatLog"></div>
+        <form id="chatForm"><input id="chatIn" maxlength="200" placeholder="Ketik pesan…" autocomplete="off"><button>Kirim</button></form>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div id="promo" class="modal hidden"><div class="box"><p>Promosi menjadi:</p><div id="promoPieces"></div></div></div>
+<div id="over" class="modal hidden"><div class="box">
+  <h2 id="overTitle"></h2><p id="overSub" class="muted"></p>
+  <div class="row"><button id="rematchBtn" class="primary">Rematch</button><button id="overClose">Lihat papan</button><button id="overLeave">Keluar</button></div>
+  <p id="rematchNote" class="muted"></p>
+</div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/sound.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
